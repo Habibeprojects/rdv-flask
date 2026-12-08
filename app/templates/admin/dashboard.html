@@ -1,0 +1,41 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Tableau de bord, {{ service_name }}{% endblock %}
+{% block admin_content %}
+<div class="stat-row">
+  {% for label, value, cls in [
+      ("Rendez-vous au total", stats.total, ""),
+      ("Confirmés", stats.confirmed, "is-ok"),
+      ("Annulés", stats.cancelled, "is-off"),
+      ("E-mails en échec", stats.email_failed, "is-bad" if stats.email_failed else "")] %}
+  <div class="stat">
+    <div class="stat-label">{{ label }}</div>
+    <div class="stat-value {{ cls }}">{{ value }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="h4 mb-3">Rendez-vous du jour <small class="text-secondary fw-normal fs-6">{{ today|date_fr }}</small></h2>
+{% if todays %}
+<div class="table-wrap">
+  <table class="table data-table align-middle">
+    <thead><tr><th>Heure</th><th>Client</th><th>Téléphone</th><th>Motif</th><th>Référence</th></tr></thead>
+    <tbody>
+      {% for a in todays %}
+      <tr>
+        <td class="time">{{ a.slot.start_at|heure }}</td>
+        <td>{{ a.full_name }}<div class="sub">{{ a.email }}</div></td>
+        <td class="text-nowrap">{{ a.phone }}</td>
+        <td>{{ a.reason or "—" }}</td>
+        <td><span class="ref-code">{{ a.reference }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="panel">
+  <p class="mb-1 fw-bold">Aucun rendez-vous confirmé aujourd'hui.</p>
+  <p class="mb-0 text-secondary">Les réservations à venir sont dans l'onglet <a href="{{ url_for('admin.appointments') }}">Rendez-vous</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

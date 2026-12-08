@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Réserver, {{ service_name }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <a href="{{ url_for('booking.slots', date=slot.start_at.date().isoformat()) }}" class="back-link">&larr; Changer de créneau</a>
+  <h1 class="h2 mt-2 mb-3">Réserver ce créneau</h1>
+
+  <div class="stub mb-4">
+    <div class="stub-top">
+      <div class="stub-date">{{ slot.start_at|date_fr|capitalize }}</div>
+      <div class="stub-time">{{ slot.start_at|heure }} – {{ slot.end_at|heure }}</div>
+    </div>
+  </div>
+
+  <form method="post" novalidate class="panel">
+    {{ form.hidden_tag() }}
+    {{ field(form.full_name, placeholder="Prénom Nom") }}
+    {{ field(form.email, placeholder="vous@exemple.com") }}
+    {{ field(form.phone, type="tel", placeholder="06 12 34 56 78") }}
+    {{ field(form.reason) }}
+    <p class="small text-secondary">
+      Vos coordonnées servent uniquement à gérer ce rendez-vous et à vous envoyer
+      les e-mails de confirmation.
+    </p>
+    <button class="btn btn-primary btn-lg w-100" type="submit">Confirmer la réservation</button>
+  </form>
+</div>
+{% endblock %}

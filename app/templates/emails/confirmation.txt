@@ -1,0 +1,12 @@
+Bonjour {{ appt.full_name }},
+
+Votre rendez-vous est confirmé.
+
+Date : {{ slot.start_at|date_fr }}
+Heure : {{ slot.start_at|heure }} – {{ slot.end_at|heure }}
+Référence : {{ appt.reference }}
+
+Pour annuler (jusqu'à {{ cancel_hours }} heures avant) : {{ cancel_url }}
+
+À bientôt,
+{{ service_name }}

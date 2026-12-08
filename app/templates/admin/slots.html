@@ -1,0 +1,64 @@
+{% extends "admin/_layout.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Créneaux, {{ service_name }}{% endblock %}
+{% block admin_content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h2 class="h4 mb-3">Créer des créneaux</h2>
+    <form method="post" novalidate class="panel">
+      {{ form.hidden_tag() }}
+      {{ field(form.day, type="date") }}
+      <div class="row">
+        <div class="col">{{ field(form.start, type="time") }}</div>
+        <div class="col">{{ field(form.end, type="time") }}</div>
+      </div>
+      {{ field(form.minutes, type="number") }}
+      <p class="small text-secondary">Ex. 09:00 à 12:00 par 30 min = 6 créneaux. Un chevauchement est refusé.</p>
+      <button class="btn btn-primary w-100">Créer les créneaux</button>
+    </form>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <h2 class="h4 mb-0">{{ "Créneaux du " ~ (selected|date_fr) if selected else "Créneaux à venir" }}</h2>
+      <form method="get" class="filter-bar">
+        <label class="visually-hidden" for="slot-date">Date</label>
+        <input id="slot-date" type="date" name="date" class="form-control form-control-sm w-auto" value="{{ selected.isoformat() if selected }}">
+        <button class="btn btn-sm btn-quiet">Filtrer</button>
+        {% if selected %}<a class="btn btn-sm btn-link" href="{{ url_for('admin.slots') }}">Tout afficher</a>{% endif %}
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table class="table data-table align-middle">
+        <thead><tr><th>Date</th><th>Horaire</th><th>État</th><th class="text-end">Actions</th></tr></thead>
+        <tbody>
+          {% for s in slots %}
+          <tr class="{{ 'text-secondary' if not s.is_active }}">
+            <td class="text-nowrap">{{ s.start_at|date_court }}</td>
+            <td class="time text-nowrap">{{ s.start_at|heure }} – {{ s.end_at|heure }}</td>
+            <td>
+              {% if not s.is_active %}<span class="pill pill-off">Désactivé</span>
+              {% elif s.is_booked %}<span class="pill pill-booked">Réservé</span>
+              {% else %}<span class="pill pill-ok">Libre</span>{% endif %}
+            </td>
+            <td class="text-end text-nowrap">
+              <form method="post" action="{{ url_for('admin.toggle_slot', slot_id=s.id) }}" class="d-inline">
+                {{ action_form.hidden_tag() }}
+                <button class="btn btn-sm btn-quiet">{{ "Désactiver" if s.is_active else "Activer" }}</button>
+              </form>
+              <form method="post" action="{{ url_for('admin.delete_slot', slot_id=s.id) }}" class="d-inline"
+                    onsubmit="return confirm('Supprimer ce créneau ?');">
+                {{ action_form.hidden_tag() }}
+                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-secondary">Aucun créneau. Créez-en avec le formulaire.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

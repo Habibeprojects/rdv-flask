@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import day_tile with context %}
+{% block title %}Créneaux disponibles, {{ service_name }}{% endblock %}
+{% block content %}
+<h1 class="h2 mb-1">Choisissez un créneau</h1>
+<p class="text-secondary mb-4">Les {{ config.DAYS_AHEAD }} prochains jours. Un horaire barré est déjà réservé.</p>
+
+<nav class="day-strip" aria-label="Choisir un jour">
+  <a href="{{ url_for('booking.slots') }}" class="day day-all {{ 'is-selected' if not selected }}">Tous les jours</a>
+  {% for day, free in days.items() %}{{ day_tile(day, free, selected) }}{% endfor %}
+</nav>
+
+{% if not grouped %}
+  <div class="panel mt-3">
+    <p class="mb-2 fw-bold">Aucun créneau libre ce jour-là.</p>
+    <p class="mb-0 text-secondary">Choisissez un autre jour dans la liste ci-dessus.</p>
+  </div>
+{% endif %}
+
+{% for day, day_slots in grouped.items() %}
+<section aria-label="{{ day|date_fr }}">
+  {% set free_here = day_slots|rejectattr('is_booked')|list|length %}
+  <h2 class="day-heading">{{ day|date_fr|capitalize }} <small>{{ free_here }} libre{{ 's' if free_here != 1 }} sur {{ day_slots|length }}</small></h2>
+  <div class="slot-grid">
+    {% for slot in day_slots %}
+      {% if slot.is_booked %}
+        <div class="slot slot-taken" aria-disabled="true">
+          <span class="slot-time">{{ slot.start_at|heure }}</span>
+          <span class="slot-note">Réservé</span>
+        </div>
+      {% else %}
+        <a class="slot slot-free" href="{{ url_for('booking.book', slot_id=slot.id) }}" aria-label="Réserver {{ slot.start_at|heure }} – {{ slot.end_at|heure }}">
+          <span class="slot-time">{{ slot.start_at|heure }}</span>
+          <span class="slot-note">jusqu'à {{ slot.end_at|heure }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

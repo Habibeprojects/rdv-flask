@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import summary %}
+{% block title %}Rendez-vous confirmé, {{ service_name }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <h1 class="h2 mb-3">Votre rendez-vous est confirmé</h1>
+  {% if appt.confirm_email_status == "sent" %}
+    <div class="alert alert-success">Un e-mail de confirmation a été envoyé à <strong>{{ appt.email }}</strong>.</div>
+  {% elif appt.confirm_email_status == "failed" %}
+    <div class="alert alert-warning">
+      Votre rendez-vous est bien enregistré, mais l'e-mail de confirmation n'a pas pu être envoyé.
+      Notez votre référence ci-dessous.
+    </div>
+  {% endif %}
+  {{ summary(appt) }}
+  <p class="text-secondary">
+    Pour annuler, utilisez le lien reçu par e-mail ou la page
+    <a href="{{ url_for('booking.lookup') }}">Mes rendez-vous</a> avec votre référence.
+  </p>
+</div>
+{% endblock %}

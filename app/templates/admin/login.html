@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Connexion admin, {{ service_name }}{% endblock %}
+{% block content %}
+<div class="page-narrow" style="max-width: 26rem">
+  <h1 class="h2 mb-1">Espace administrateur</h1>
+  <p class="text-secondary mb-3">Gérez les créneaux et les rendez-vous du cabinet.</p>
+  <form method="post" novalidate class="panel">
+    {{ form.hidden_tag() }}
+    {{ field(form.email) }}
+    {{ field(form.password) }}
+    <button class="btn btn-primary w-100">Se connecter</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 g-lg-5 align-items-center">
+  <div class="col-lg-5">
+    <h1 class="hero-title mb-3">Prenez rendez-vous en ligne</h1>
+    <p class="hero-lead mb-4">Choisissez un horaire, laissez vos coordonnées, et c'est réservé.</p>
+    <ol class="how-list mb-4">
+      <li>Vous choisissez un créneau libre.</li>
+      <li>Vous recevez une confirmation par e-mail.</li>
+      <li>Vous pouvez annuler en ligne avec le lien reçu.</li>
+    </ol>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('booking.slots') }}">Voir tous les créneaux</a>
+    <p class="mt-3 mb-0">
+      Déjà réservé ? <a href="{{ url_for('booking.lookup') }}">Retrouver ou annuler mon rendez-vous</a>
+    </p>
+  </div>
+
+  <div class="col-lg-7">
+    <section class="board" aria-labelledby="next-title">
+      <div class="board-head">
+        <h2 id="next-title" class="h5 mb-0">Prochains créneaux libres</h2>
+        <span class="board-count">{{ free_count }} créneau{{ 'x' if free_count != 1 }} libre{{ 's' if free_count != 1 }}</span>
+      </div>
+      {% if next_slots %}
+      <div class="slot-grid">
+        {% for slot in next_slots %}
+        <a class="slot slot-free" href="{{ url_for('booking.book', slot_id=slot.id) }}">
+          <span class="slot-time">{{ slot.start_at|heure }}</span>
+          <span class="slot-note">{{ slot.start_at|date_court }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="text-secondary small mt-3 mb-0">Sur les {{ config.DAYS_AHEAD }} prochains jours. Cliquez un horaire pour le réserver.</p>
+      {% else %}
+      <p class="text-secondary mb-0">Aucun créneau libre pour l'instant. Revenez bientôt : de nouveaux horaires sont ajoutés chaque semaine.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

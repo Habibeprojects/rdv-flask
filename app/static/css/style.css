@@ -1,0 +1,504 @@
+/* Thème « Cabinet » : sauge clair, vert sapin, tickets de rendez-vous.
+   Bootstrap reste là pour la grille et les utilitaires ; ce fichier
+   redéfinit les couleurs, la typo et les composants du site. */
+
+:root {
+  --paper: #f3f6f4;      /* fond */
+  --surface: #ffffff;    /* panneaux */
+  --ink: #1e2b2a;        /* texte */
+  --muted: #5b6b67;      /* texte secondaire */
+  --line: #c9d6d1;       /* bordures */
+  --pine: #1f5c4f;       /* action principale */
+  --pine-dark: #164338;
+  --mint: #dcede6;       /* créneau libre, survol */
+  --brick: #a8372f;      /* annulation, erreurs */
+  --amber: #8a5a00;      /* avertissements */
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--font-body);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-link-color-rgb: 31, 92, 79;
+  --bs-link-hover-color-rgb: 22, 67, 56;
+  --bs-focus-ring-color: rgba(31, 92, 79, 0.35);
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .brand, .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: 2px;
+}
+
+/* ---------- Barre du haut ---------- */
+.site-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.5rem;
+  background: var(--pine);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+.site-nav .nav-link {
+  color: var(--muted);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+}
+.site-nav .nav-link:hover { color: var(--ink); }
+.site-nav .nav-link.active {
+  color: var(--pine);
+  background: var(--mint);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer a { color: var(--muted); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  font-weight: 700;
+  border-radius: 0.6rem;
+  padding: 0.6rem 1.1rem;
+}
+.btn-sm { padding: 0.3rem 0.65rem; border-radius: 0.45rem; }
+.btn-lg { padding: 0.85rem 1.5rem; font-size: 1.1rem; }
+.btn-primary {
+  --bs-btn-bg: var(--pine);
+  --bs-btn-border-color: var(--pine);
+  --bs-btn-hover-bg: var(--pine-dark);
+  --bs-btn-hover-border-color: var(--pine-dark);
+  --bs-btn-active-bg: var(--pine-dark);
+  --bs-btn-active-border-color: var(--pine-dark);
+  --bs-btn-disabled-bg: var(--pine);
+  --bs-btn-disabled-border-color: var(--pine);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--pine);
+  --bs-btn-border-color: var(--pine);
+  --bs-btn-hover-bg: var(--pine);
+  --bs-btn-hover-border-color: var(--pine);
+}
+.btn-quiet {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--mint);
+  --bs-btn-hover-border-color: var(--pine);
+  --bs-btn-hover-color: var(--pine-dark);
+}
+.btn-danger {
+  --bs-btn-bg: var(--brick);
+  --bs-btn-border-color: var(--brick);
+  --bs-btn-hover-bg: #8a2c25;
+  --bs-btn-hover-border-color: #8a2c25;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--brick);
+  --bs-btn-border-color: #e2b8b3;
+  --bs-btn-hover-bg: var(--brick);
+  --bs-btn-hover-border-color: var(--brick);
+}
+
+/* ---------- Formulaires ---------- */
+.form-label { font-weight: 700; margin-bottom: 0.3rem; }
+.form-control, .form-select {
+  border-color: var(--line);
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.8rem;
+}
+.form-control-sm, .form-select-sm { padding: 0.3rem 0.6rem; border-radius: 0.45rem; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 0.2rem rgba(31, 92, 79, 0.2);
+}
+
+/* ---------- Panneaux, alertes, badges ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+}
+.alert { border-radius: 0.7rem; border-width: 1px; }
+.alert-success { background: var(--mint); border-color: #b5d6c9; color: var(--pine-dark); }
+.alert-warning { background: #fbf1dc; border-color: #ecd3a0; color: var(--amber); }
+.alert-danger  { background: #f8e3e0; border-color: #e8bab4; color: var(--brick); }
+.alert-info    { background: #e4eef3; border-color: #bcd3de; color: #1f4b5e; }
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-ok      { background: var(--mint); color: var(--pine-dark); }
+.pill-off     { background: #e7ebea; color: var(--muted); }
+.pill-booked  { background: #e4eef3; color: #1f4b5e; }
+.pill-fail    { background: #f8e3e0; color: var(--brick); }
+
+.ref-code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+
+/* ---------- Accueil ---------- */
+.hero-title {
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-weight: 800;
+  max-width: 14ch;
+}
+.hero-lead { color: var(--muted); font-size: 1.2rem; max-width: 34ch; }
+.how-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: how;
+}
+.how-list li {
+  counter-increment: how;
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.35rem 0;
+}
+.how-list li::before {
+  content: counter(how);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--pine);
+  min-width: 1.2rem;
+}
+
+.board {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1.4rem;
+}
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.board-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--pine);
+}
+
+/* ---------- Tickets de créneaux (l'élément fort du site) ---------- */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+}
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  --slot-pad: 0.9rem;
+  padding: 0.75rem var(--slot-pad) 0.7rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  line-height: 1.15;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+.slot-time {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.slot-note {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1.5px dashed currentColor;
+}
+/* encoches du ticket, posées sur la ligne pointillée */
+.slot-note::before,
+.slot-note::after {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--slot-edge, var(--line));
+}
+.slot-note::before { left: calc(-1 * var(--slot-pad) - 0.5rem); clip-path: inset(0 0 0 50%); }
+.slot-note::after  { right: calc(-1 * var(--slot-pad) - 0.5rem); clip-path: inset(0 50% 0 0); }
+.board .slot-note::before, .board .slot-note::after { background: var(--surface); }
+
+.slot-free {
+  --slot-edge: #9fc7b8;
+  color: var(--pine-dark);
+  border-color: var(--slot-edge);
+}
+.slot-free:hover {
+  background: var(--mint);
+  border-color: var(--pine);
+  color: var(--pine-dark);
+}
+.slot-free:hover { --slot-edge: var(--pine); }
+.slot-free:active { transform: translateY(1px); }
+
+.slot-taken {
+  --slot-edge: var(--line);
+  color: #8f9c98;
+  background: #eaefed;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+.slot-taken .slot-time { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* bandeau des jours : petites pages de calendrier */
+.day-strip {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.75rem;
+  scroll-snap-type: x proximity;
+}
+.day {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: 4.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  line-height: 1.1;
+}
+.day-week {
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0;
+  background: var(--mint);
+  color: var(--pine-dark);
+}
+.day-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  padding-top: 0.25rem;
+}
+.day-free { font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; color: var(--muted); padding-bottom: 0.35rem; }
+.day:hover { border-color: var(--pine); }
+.day.is-selected { border-color: var(--pine); background: var(--pine); color: #fff; }
+.day.is-selected .day-week { background: var(--pine-dark); color: #fff; }
+.day.is-selected .day-free { color: #d4ebe2; }
+.day.is-full { opacity: 0.45; pointer-events: none; }
+.day-all { justify-content: center; padding: 0 0.9rem; font-weight: 700; }
+
+.day-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+}
+.day-heading small {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Récapitulatif d'un rendez-vous ---------- */
+.stub {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.stub-top {
+  background: var(--pine);
+  color: #fff;
+  padding: 1.1rem 1.4rem;
+}
+.stub-top.is-cancelled { background: #6f7c78; }
+.stub-date { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.stub-time {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.stub-body {
+  padding: 1.1rem 1.4rem 1.3rem;
+  border-top: 2px dashed var(--line);
+}
+.stub-body dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.45rem 1rem; margin: 0; }
+.stub-body dt { color: var(--muted); font-weight: 400; }
+.stub-body dd { margin: 0; overflow-wrap: anywhere; }
+
+.page-narrow { max-width: 34rem; margin: 0 auto; }
+.back-link { font-weight: 700; text-decoration: none; }
+
+/* ---------- Admin ---------- */
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.admin-tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.admin-tabs a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.55rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+.admin-tabs a:hover { color: var(--ink); background: #e7eeeb; }
+.admin-tabs a.active { background: var(--ink); color: #fff; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  margin-bottom: 2rem;
+}
+.stat { padding: 1rem 1.25rem; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-label { color: var(--muted); font-size: 0.9rem; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.stat-value.is-ok { color: var(--pine); }
+.stat-value.is-off { color: var(--muted); }
+.stat-value.is-bad { color: var(--brick); }
+
+.data-table {
+  --bs-table-bg: var(--surface);
+  margin: 0;
+}
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  overflow: auto;
+  background: var(--surface);
+}
+.data-table th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 700;
+  background: #f7faf8;
+  white-space: nowrap;
+}
+.data-table td, .data-table th { padding: 0.7rem 0.9rem; border-color: #e3ebe8; }
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table .sub { font-size: 0.85rem; color: var(--muted); }
+.data-table .time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* ---------- Erreurs ---------- */
+.error-code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 12vw, 7rem);
+  color: var(--line);
+  line-height: 1;
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 767.98px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .stub-body dl { grid-template-columns: 6rem 1fr; }
+  .slot-grid { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); }
+  .slot-time { font-size: 1.35rem; }
+}
+@media (max-width: 420px) {
+  .slot { --slot-pad: 0.6rem; }
+  .slot-grid { gap: 0.6rem; grid-template-columns: repeat(3, 1fr); }
+  .slot-note { font-size: 0.74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .slot-free:active { transform: none; }
+}
+
+/* L'aperçu de l'accueil montre 6 tickets : 3 par ligne, 2 sur téléphone. */
+.board .slot-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 575.98px) {
+  .board .slot-grid { grid-template-columns: repeat(2, 1fr); }
+}

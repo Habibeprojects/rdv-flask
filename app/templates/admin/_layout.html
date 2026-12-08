@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-bar">
+  {% set ep = request.endpoint %}
+  <nav class="admin-tabs" aria-label="Administration">
+    <a class="{{ 'active' if ep == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">Tableau de bord</a>
+    <a class="{{ 'active' if ep == 'admin.slots' }}" href="{{ url_for('admin.slots') }}">Créneaux</a>
+    <a class="{{ 'active' if ep == 'admin.appointments' }}" href="{{ url_for('admin.appointments') }}">Rendez-vous</a>
+  </nav>
+  <form method="post" action="{{ url_for('admin.logout') }}" class="d-flex align-items-center gap-2">
+    <span class="small text-secondary">{{ current_user.email }}</span>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm btn-quiet">Se déconnecter</button>
+  </form>
+</div>
+{% block admin_content %}{% endblock %}
+{% endblock %}

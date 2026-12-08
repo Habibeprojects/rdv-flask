@@ -1,0 +1,1250 @@
+{
+  "title": "Soutenance RDV Flask",
+  "slug": "soutenance-rdv-flask",
+  "lang": "fr",
+  "headline": "Présenter notre site de rendez-vous à quatre",
+  "highlight": "à quatre",
+  "lead": "Le site fait trois choses demandées : afficher les créneaux, réserver et annuler, envoyer un e-mail pour chaque action. Chaque membre présente une couche du projet, puis vous faites une démo ensemble. Point faible à assumer : l'envoi réel d'e-mails n'a pas été testé avec un vrai compte SMTP, seulement avec les tests automatiques.",
+  "stats": [
+    {
+      "value": "41",
+      "label": "tests automatiques qui passent",
+      "source": "pytest, lancé le 8 déc. 2026",
+      "color": "green"
+    },
+    {
+      "value": "15",
+      "label": "routes Flask dans 3 blueprints",
+      "source": "flask routes, 8 déc. 2026",
+      "color": "blue"
+    },
+    {
+      "value": "3",
+      "label": "tables : créneau, rendez-vous, admin",
+      "source": "app/models.py, 8 déc. 2026",
+      "color": "violet"
+    }
+  ],
+  "start": {
+    "title": "Pour commencer",
+    "moves": [
+      {
+        "bold": "Chaque membre lit sa leçon.",
+        "text": "Membre 1 : leçon 2. Membre 2 : leçon 3. Membre 3 : leçon 4. Membre 4 : leçon 5. Puis chacun relit ses questions (leçon 7) et ses phrases clés (leçon 8)."
+      },
+      {
+        "bold": "Répétez la démo une fois ensemble.",
+        "text": "Suivez l'ordre de la leçon 6, avec un chronomètre."
+      },
+      {
+        "bold": "Lancez les tests le jour J.",
+        "text": "La commande est dans la leçon 5. Montrez le résultat à la prof."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "nav": "Le projet",
+      "title": "Le projet et qui présente quoi",
+      "icon": "flag",
+      "color": "blue",
+      "minutes": 2,
+      "lead": "Un client choisit un créneau, réserve, reçoit un e-mail et peut annuler. Le projet se découpe en quatre parties, une par membre.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "fan",
+            "title": "Un projet, quatre parties",
+            "desc": "Le site est découpé en quatre parties présentées chacune par un membre.",
+            "source": {
+              "title": "Site RDV Flask",
+              "text": "Flask + SQLite",
+              "icon": "page"
+            },
+            "items": [
+              {
+                "title": "M1 Architecture",
+                "icon": "database"
+              },
+              {
+                "title": "M2 Réservation",
+                "icon": "calendar"
+              },
+              {
+                "title": "M3 Annulation",
+                "icon": "send"
+              },
+              {
+                "title": "M4 Admin, tests",
+                "icon": "lock"
+              }
+            ],
+            "result": {
+              "title": "Soutenance",
+              "text": "démo ensemble"
+            }
+          }
+        },
+        {
+          "type": "table",
+          "heading": "Répartition",
+          "heading_icon": "person",
+          "head": [
+            "Membre",
+            "Partie",
+            "Fichiers à connaître",
+            "Temps"
+          ],
+          "rows": [
+            [
+              "Membre 1",
+              "Architecture Flask et base de données",
+              "`app/__init__.py`, `config.py`, `models.py`",
+              "3 à 4 min"
+            ],
+            [
+              "Membre 2",
+              "Créneaux et réservation",
+              "`services/slots.py`, `services/booking.py`, `booking/routes.py`",
+              "3 à 4 min"
+            ],
+            [
+              "Membre 3",
+              "Annulation et e-mails",
+              "`services/booking.py`, `services/emails.py`, `templates/emails/`",
+              "3 à 4 min"
+            ],
+            [
+              "Membre 4",
+              "Admin, sécurité, tests",
+              "`admin/routes.py`, `forms.py`, `tests/`",
+              "3 à 4 min"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "small": true,
+          "text": "Les temps sont une proposition. [GAP: durée imposée par la prof pour la soutenance] Remplacez « Membre 1 » à « Membre 4 » par vos prénoms."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Créneau",
+              "meaning": "Une plage horaire proposée, par exemple 09:00 à 09:30.",
+              "color": "blue"
+            },
+            {
+              "term": "Rendez-vous",
+              "meaning": "Un créneau réservé par un client, avec son nom, son e-mail et une référence.",
+              "color": "green"
+            },
+            {
+              "term": "Référence",
+              "meaning": "Le code donné au client, par exemple RDV-20261209-5DA3.",
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "Membre 1",
+      "title": "Membre 1 : l'architecture Flask",
+      "icon": "database",
+      "color": "violet",
+      "minutes": 3,
+      "lead": "Le code est rangé en couches : les pages appellent des routes, les routes appellent des services, et seuls les services touchent aux règles et à la base.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "caption": "Phrase clé : « les routes ne contiennent aucune règle métier ».",
+          "diagram": {
+            "recipe": "layers",
+            "title": "Les couches du projet",
+            "desc": "Templates, routes, services et modèles reposent les uns sur les autres.",
+            "callout": "Ce que voit le client",
+            "layers": [
+              {
+                "title": "Templates Jinja",
+                "text": "pages HTML et e-mails",
+                "color": "blue"
+              },
+              {
+                "title": "Routes",
+                "text": "3 blueprints",
+                "color": "yellow"
+              },
+              {
+                "title": "Services",
+                "text": "règles de gestion",
+                "color": "green"
+              },
+              {
+                "title": "Modèles SQLite",
+                "text": "SQLAlchemy",
+                "status": "Tout repose ici",
+                "color": "violet"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cards",
+          "heading": "Les trois tables",
+          "heading_icon": "database",
+          "items": [
+            {
+              "title": "Slot (créneau)",
+              "icon": "clock",
+              "color": "blue",
+              "bullets": [
+                "début, fin, actif ou non",
+                "contrainte : la fin suit le début",
+                "libre = aucun rendez-vous confirmé"
+              ]
+            },
+            {
+              "title": "Appointment",
+              "icon": "calendar",
+              "color": "green",
+              "bullets": [
+                "nom, e-mail, téléphone, motif",
+                "référence et jeton d'annulation uniques",
+                "statut : confirmé ou annulé"
+              ]
+            },
+            {
+              "title": "Admin",
+              "icon": "lock",
+              "color": "violet",
+              "bullets": [
+                "e-mail unique",
+                "mot de passe haché, jamais en clair"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Ce que fait create_app()",
+          "heading_icon": "gear",
+          "head": [
+            "Étape",
+            "Pourquoi"
+          ],
+          "rows": [
+            [
+              "Charge la configuration (`DevConfig` ou `TestConfig`)",
+              "Les tests utilisent une base en mémoire, le site une base dans `instance/`"
+            ],
+            [
+              "Branche les extensions (SQLAlchemy, Migrate, Mail, CSRF, Login)",
+              "Une seule instance de chaque, créée dans `extensions.py`"
+            ],
+            [
+              "Enregistre les blueprints `public`, `booking`, `admin`",
+              "Chaque partie du site a ses propres routes"
+            ],
+            [
+              "Ajoute les filtres de dates en français",
+              "`date_fr` affiche « mercredi 9 décembre 2026 »"
+            ]
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "À montrer en direct",
+          "heading_icon": "terminal",
+          "items": [
+            {
+              "intro": "Depuis le dossier rdv-flask : liste les 15 routes.",
+              "text": "FLASK_APP=app .venv/bin/flask routes"
+            },
+            {
+              "intro": "Lance le site sur le port 5050.",
+              "text": ".venv/bin/flask --app run.py run --port 5050"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "Membre 2",
+      "title": "Membre 2 : afficher et réserver un créneau",
+      "icon": "calendar",
+      "color": "green",
+      "minutes": 3,
+      "lead": "Un créneau est libre s'il est actif, commence dans au moins 1 heure, tombe dans les 14 prochains jours et n'a pas de rendez-vous confirmé. La réservation revérifie tout au moment du clic.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "decision",
+            "title": "Peut-on réserver ce créneau",
+            "desc": "La fonction check_bookable pose trois questions avant d'enregistrer.",
+            "start": "Clic sur un horaire",
+            "aside": "check_bookable()",
+            "questions": [
+              {
+                "ask": "Actif ?",
+                "exit": {
+                  "title": "Refusé",
+                  "text": "plus proposé"
+                }
+              },
+              {
+                "ask": "1 h ou plus ?",
+                "exit": {
+                  "title": "Refusé",
+                  "text": "trop tôt"
+                }
+              },
+              {
+                "ask": "Déjà pris ?",
+                "pass": "no",
+                "exit": {
+                  "title": "Refusé",
+                  "text": "déjà réservé"
+                }
+              }
+            ],
+            "final": {
+              "title": "Formulaire",
+              "text": "puis book_slot()"
+            }
+          }
+        },
+        {
+          "type": "diagram",
+          "caption": "L'e-mail part après l'enregistrement : un e-mail en panne n'annule jamais la réservation.",
+          "diagram": {
+            "recipe": "steps",
+            "title": "Ce que fait book_slot()",
+            "desc": "Vérifier, enregistrer, protéger contre le doublon, envoyer l'e-mail, afficher la confirmation.",
+            "items": [
+              {
+                "title": "1. Vérifier",
+                "text": "règles + 3 RDV max",
+                "icon": "check"
+              },
+              {
+                "title": "2. Enregistrer",
+                "text": "commit en base",
+                "icon": "database"
+              },
+              {
+                "title": "3. Index unique",
+                "text": "bloque le doublon",
+                "icon": "lock"
+              },
+              {
+                "title": "4. E-mail",
+                "text": "après le commit",
+                "icon": "send"
+              },
+              {
+                "title": "5. Confirmation",
+                "text": "référence affichée",
+                "icon": "flag"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "title": "La question piège : deux clients cliquent en même temps",
+          "color": "yellow",
+          "icon": "warning",
+          "text": "Les deux passent la vérification. La base a un index unique partiel : un seul rendez-vous **confirmé** par créneau (`uq_slot_confirmed ... WHERE status = 'confirmed'`). Le second enregistrement échoue, on annule la transaction et le client voit « Ce créneau vient d'être réservé ». Le test T05 le prouve."
+        },
+        {
+          "type": "table",
+          "heading": "Les règles à citer",
+          "heading_icon": "page",
+          "head": [
+            "Règle",
+            "Valeur dans le projet",
+            "Où"
+          ],
+          "rows": [
+            [
+              "Délai minimum avant réservation",
+              "1 heure",
+              "`BOOKING_MIN_NOTICE_HOURS`"
+            ],
+            [
+              "Créneaux affichés",
+              "14 jours",
+              "`DAYS_AHEAD`"
+            ],
+            [
+              "Rendez-vous à venir par e-mail",
+              "3 au maximum",
+              "`MAX_ACTIVE_PER_EMAIL`"
+            ],
+            [
+              "Après la réservation",
+              "redirection vers la confirmation (Post/Redirect/Get)",
+              "`booking/routes.py`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "Membre 3",
+      "title": "Membre 3 : annuler et envoyer les e-mails",
+      "icon": "send",
+      "color": "yellow",
+      "minutes": 3,
+      "lead": "Le client annule par deux chemins qui mènent à la même fonction. Chaque réservation et chaque annulation envoie un e-mail, et son résultat est enregistré.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "caption": "Les deux chemins appellent cancel_appointment(), qui libère le créneau.",
+          "diagram": {
+            "recipe": "doors",
+            "title": "Deux façons d'annuler",
+            "desc": "Le client annule avec le lien de l'e-mail ou avec sa référence et son e-mail.",
+            "start": {
+              "title": "Client",
+              "text": "veut annuler",
+              "icon": "person"
+            },
+            "end": {
+              "title": "Créneau libre",
+              "text": "+ e-mail envoyé"
+            },
+            "lanes": [
+              {
+                "caption": "Lien reçu par e-mail",
+                "color": "yellow",
+                "first": {
+                  "title": "Lien secret",
+                  "text": "jeton de 32 octets"
+                },
+                "second": {
+                  "title": "Bouton POST",
+                  "text": "confirmer"
+                }
+              },
+              {
+                "caption": "Page Mes rendez-vous",
+                "color": "blue",
+                "first": {
+                  "title": "Référence",
+                  "text": "+ adresse e-mail"
+                },
+                "second": {
+                  "title": "Bouton POST",
+                  "text": "annuler"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "title": "Ouvrir le lien n'annule jamais",
+          "color": "red",
+          "icon": "warning",
+          "text": "Un GET affiche seulement la page. Seul le bouton (POST) annule. Raison : les messageries ouvrent parfois les liens toutes seules pour les prévisualiser. Le client peut annuler jusqu'à 2 h avant ; après, c'est refusé (test T12)."
+        },
+        {
+          "type": "table",
+          "heading": "Le suivi des e-mails",
+          "heading_icon": "send",
+          "head": [
+            "Statut",
+            "Quand",
+            "Ce qui se passe"
+          ],
+          "rows": [
+            [
+              "`pending`",
+              "juste avant l'envoi",
+              "le rendez-vous est déjà enregistré"
+            ],
+            [
+              "`sent`",
+              "le serveur SMTP a accepté",
+              "le client voit « e-mail envoyé »"
+            ],
+            [
+              "`failed`",
+              "erreur ou délai de 10 s dépassé",
+              "la réservation reste valide ; l'admin peut renvoyer l'e-mail"
+            ]
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "E-mail de confirmation",
+              "icon": "check",
+              "color": "green",
+              "bullets": [
+                "date, heure, référence",
+                "lien d'annulation",
+                "version texte et HTML"
+              ]
+            },
+            {
+              "title": "E-mail d'annulation",
+              "icon": "cross",
+              "color": "red",
+              "bullets": [
+                "rappel du créneau annulé",
+                "lien pour réserver à nouveau"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "small": true,
+          "text": "[GAP: envoi réel non testé avec un vrai compte SMTP, par exemple Mailtrap] Les tests capturent les e-mails sans les envoyer. Pour la démo, remplissez `.env` à partir de `env.example`."
+        }
+      ]
+    },
+    {
+      "nav": "Membre 4",
+      "title": "Membre 4 : l'admin, la sécurité et les tests",
+      "icon": "lock",
+      "color": "red",
+      "minutes": 3,
+      "lead": "L'admin gère les créneaux et les rendez-vous derrière une connexion. Chaque protection a un test qui la prouve.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "caption": "Chaque ligne : ce qu'on protège, la protection, le test qui la vérifie.",
+          "diagram": {
+            "recipe": "map",
+            "title": "Protections et preuves",
+            "desc": "Cinq protections, chacune vérifiée par un test.",
+            "headers": [
+              "Ce qu'on protège",
+              "Protection",
+              "Preuve"
+            ],
+            "source": {
+              "title": "Le site",
+              "text": "public + admin",
+              "icon": "lock"
+            },
+            "rows": [
+              {
+                "middle": {
+                  "title": "Connexion admin",
+                  "text": "pages /admin"
+                },
+                "right": {
+                  "title": "Test T15",
+                  "text": "redirige au login"
+                }
+              },
+              {
+                "middle": {
+                  "title": "Jeton CSRF",
+                  "text": "chaque formulaire"
+                },
+                "right": {
+                  "title": "Test T19",
+                  "text": "erreur 400"
+                }
+              },
+              {
+                "middle": {
+                  "title": "5 essais par min",
+                  "text": "mot de passe admin"
+                },
+                "right": {
+                  "title": "Test rate limit",
+                  "text": "erreur 429"
+                }
+              },
+              {
+                "middle": {
+                  "title": "Index unique",
+                  "text": "1 RDV par créneau"
+                },
+                "right": {
+                  "title": "Test T05",
+                  "text": "refusé en base"
+                }
+              },
+              {
+                "middle": {
+                  "title": "Blocage",
+                  "text": "créneau réservé"
+                },
+                "right": {
+                  "title": "Test T17",
+                  "text": "pas de suppression"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "bars",
+            "title": "Les 41 tests par fichier",
+            "desc": "Réservation 14, administration 10, base et créneaux 9, annulation 8.",
+            "rows": [
+              {
+                "label": "test_booking.py",
+                "value": 14,
+                "max": 14,
+                "color": "green",
+                "text": "14"
+              },
+              {
+                "label": "test_admin.py",
+                "value": 10,
+                "max": 14,
+                "color": "red",
+                "text": "10"
+              },
+              {
+                "label": "test_setup.py",
+                "value": 9,
+                "max": 14,
+                "color": "violet",
+                "text": "9"
+              },
+              {
+                "label": "test_cancel.py",
+                "value": 8,
+                "max": 14,
+                "color": "yellow",
+                "text": "8"
+              }
+            ],
+            "footnote": "pytest --collect-only, 8 déc. 2026"
+          }
+        },
+        {
+          "type": "cards",
+          "heading": "Ce que l'admin peut faire",
+          "heading_icon": "gear",
+          "items": [
+            {
+              "title": "Tableau de bord",
+              "icon": "chart",
+              "color": "blue",
+              "bullets": [
+                "total, confirmés, annulés",
+                "e-mails en échec",
+                "rendez-vous du jour"
+              ]
+            },
+            {
+              "title": "Créneaux",
+              "icon": "clock",
+              "color": "green",
+              "bullets": [
+                "créer une série (ex. 9 h à 12 h par 30 min)",
+                "chevauchement refusé",
+                "activer, désactiver, supprimer"
+              ]
+            },
+            {
+              "title": "Rendez-vous",
+              "icon": "calendar",
+              "color": "yellow",
+              "bullets": [
+                "filtrer par statut et date",
+                "annuler (le client reçoit un e-mail)",
+                "renvoyer un e-mail en échec"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "À lancer devant la prof",
+          "heading_icon": "terminal",
+          "items": [
+            {
+              "intro": "Depuis le dossier rdv-flask : lance les 41 tests.",
+              "text": ".venv/bin/python -m pytest -q"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "La démo",
+      "title": "La démo et les questions",
+      "icon": "target",
+      "color": "blue",
+      "minutes": 3,
+      "lead": "La démo suit le parcours d'un client, puis passe côté admin. Chaque membre reprend la main quand la démo arrive sur sa partie.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "steps",
+            "title": "L'ordre de la démo",
+            "desc": "Accueil, réservation, confirmation, annulation, admin, tests.",
+            "items": [
+              {
+                "title": "Accueil",
+                "text": "Membre 1",
+                "icon": "page"
+              },
+              {
+                "title": "Réserver",
+                "text": "Membre 2",
+                "icon": "calendar"
+              },
+              {
+                "title": "Annuler",
+                "text": "Membre 3",
+                "icon": "cross"
+              },
+              {
+                "title": "Admin",
+                "text": "Membre 4",
+                "icon": "gear"
+              },
+              {
+                "title": "Tests",
+                "text": "Membre 4",
+                "icon": "check"
+              }
+            ]
+          }
+        },
+        {
+          "type": "checklist",
+          "heading": "Avant de passer",
+          "heading_icon": "check",
+          "items": [
+            {
+              "when": "La veille",
+              "bold": "Recréez les données de démo",
+              "text": "avec `FLASK_APP=app .venv/bin/flask seed --reset` pour repartir de créneaux propres."
+            },
+            {
+              "when": "La veille",
+              "bold": "Créez un compte admin",
+              "text": "avec `FLASK_APP=app .venv/bin/flask create-admin` (il demande l'e-mail et le mot de passe)."
+            },
+            {
+              "when": "Le jour J",
+              "bold": "Lancez les tests",
+              "text": "et gardez le terminal ouvert pour les montrer."
+            },
+            {
+              "when": "Le jour J",
+              "bold": "Ouvrez deux onglets",
+              "text": "le site client et l'admin, déjà connecté."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Questions probables de la prof",
+          "heading_icon": "bulb",
+          "items": [
+            {
+              "title": "Pourquoi des services ?",
+              "icon": "gear",
+              "color": "green",
+              "text": "Les règles sont au même endroit, testables sans navigateur. Les routes ne font qu'appeler."
+            },
+            {
+              "title": "Et si le mail échoue ?",
+              "icon": "send",
+              "color": "yellow",
+              "text": "La réservation reste valide, le statut passe à failed, l'admin renvoie l'e-mail."
+            },
+            {
+              "title": "Pourquoi un jeton ?",
+              "icon": "lock",
+              "color": "red",
+              "text": "Un lien secret de 32 octets permet d'annuler sans compte, et ne se devine pas."
+            },
+            {
+              "title": "Limites ?",
+              "icon": "warning",
+              "color": "blue",
+              "text": "Un seul fuseau horaire, pas de compte client, limite de connexion gardée en mémoire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "Les questions",
+      "title": "Les questions de la prof",
+      "icon": "bulb",
+      "color": "yellow",
+      "minutes": 6,
+      "lead": "35 questions possibles, chacune avec sa réponse et la personne qui répond. Chaque membre relit au moins les siennes et celles du groupe.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "fan",
+            "title": "Qui répond à quoi",
+            "desc": "Chaque question va à la personne qui a présenté la partie concernée ; les questions générales vont au groupe.",
+            "source": {
+              "title": "Question",
+              "text": "de la prof",
+              "icon": "bulb"
+            },
+            "items": [
+              {
+                "title": "Membre 1",
+                "text": "architecture, base",
+                "icon": "database"
+              },
+              {
+                "title": "Membre 2",
+                "text": "réservation",
+                "icon": "calendar"
+              },
+              {
+                "title": "Membre 3",
+                "text": "annulation, e-mails",
+                "icon": "send"
+              },
+              {
+                "title": "Membre 4",
+                "text": "admin, tests",
+                "icon": "lock"
+              },
+              {
+                "title": "Tous",
+                "text": "projet, limites",
+                "icon": "person"
+              }
+            ],
+            "result": {
+              "title": "Réponse courte",
+              "text": "puis une preuve"
+            }
+          }
+        },
+        {
+          "type": "moves",
+          "heading": "Répondre en quatre temps",
+          "heading_icon": "check",
+          "items": [
+            "Écoutez la question jusqu'au bout, et laissez répondre la personne de la partie concernée.",
+            "Répondez en une ou deux phrases.",
+            "Donnez une preuve : un nom de test (T05, T12, T19…), un fichier ou une démo.",
+            "Si vous ne savez pas, dites-le, puis expliquez comment vous le vérifieriez."
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Questions pour Membre 1 : architecture et base",
+          "heading_icon": "database",
+          "head": [
+            "Question",
+            "Réponse"
+          ],
+          "rows": [
+            [
+              "Qu'est-ce qu'un blueprint ?",
+              "Un groupe de routes qu'on enregistre dans l'application. Nous en avons trois : public (l'accueil), booking (créneaux, réservation, annulation) et admin (toutes les pages sous /admin)."
+            ],
+            [
+              "Pourquoi une application factory (create_app) ?",
+              "Pour créer l'application avec différentes configurations : DevConfig pour le site, TestConfig avec une base en mémoire pour les tests. Les extensions sont créées une seule fois dans extensions.py et branchées dans create_app(), ce qui évite les imports circulaires."
+            ],
+            [
+              "Pourquoi séparer routes et services ?",
+              "Les règles de gestion sont au même endroit et testables sans navigateur. Une route ne fait que lire la requête, appeler un service et afficher le résultat."
+            ],
+            [
+              "Pourquoi SQLite ?",
+              "Pas de serveur à installer, un seul fichier, suffisant pour ce projet. Grâce à SQLAlchemy, on peut passer à PostgreSQL avec la variable DATABASE_URL ; l'index unique est d'ailleurs aussi déclaré pour PostgreSQL."
+            ],
+            [
+              "À quoi sert Flask-Migrate ?",
+              "À garder l'historique des changements de structure de la base (migrations Alembic). La commande flask db upgrade crée ou met à jour les tables. Nous avons activé le mode batch, nécessaire pour modifier des tables avec SQLite."
+            ],
+            [
+              "Pourquoi pas de colonne « disponible » sur les créneaux ?",
+              "Elle pourrait contredire la table des rendez-vous. On calcule la disponibilité : un créneau est libre s'il n'a aucun rendez-vous confirmé. Une seule source de vérité."
+            ],
+            [
+              "Qu'est-ce qu'un ORM et que vous apporte SQLAlchemy ?",
+              "Un ORM relie des classes Python aux tables. On écrit les requêtes en Python, et les valeurs sont passées en paramètres, ce qui protège contre les injections SQL."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Questions pour Membre 2 : réservation",
+          "heading_icon": "calendar",
+          "head": [
+            "Question",
+            "Réponse"
+          ],
+          "rows": [
+            [
+              "Comment empêchez-vous deux réservations du même créneau ?",
+              "Par l'index unique partiel uq_slot_confirmed : un seul rendez-vous confirmé par créneau. Si deux enregistrements arrivent en même temps, la base refuse le second (IntegrityError) ; on annule la transaction et le client voit un message. Test T05."
+            ],
+            [
+              "Pourquoi un index partiel et pas un index unique simple ?",
+              "Avec un index unique simple sur slot_id, un créneau annulé ne pourrait plus jamais être réservé. L'index partiel ne compte que les rendez-vous au statut confirmé (test T13)."
+            ],
+            [
+              "Pourquoi revérifier au moment du clic alors que la page n'affiche que des créneaux libres ?",
+              "La page a pu être affichée longtemps avant le clic, et on ne fait jamais confiance à ce qui vient du navigateur. check_bookable() revérifie : actif, une heure ou plus, pas déjà pris."
+            ],
+            [
+              "Qu'est-ce que Post/Redirect/Get ?",
+              "Après l'envoi du formulaire (POST), on redirige vers la page de confirmation (GET). Si le client recharge la page, le formulaire n'est pas renvoyé et il ne réserve pas deux fois."
+            ],
+            [
+              "Comment le formulaire est-il validé ?",
+              "Avec Flask-WTF : nom de 2 à 100 caractères, adresse e-mail valide, téléphone de 8 à 20 chiffres avec un + possible, motif de 255 caractères maximum. Les erreurs s'affichent sous chaque champ et rien n'est enregistré (test T07)."
+            ],
+            [
+              "Pourquoi limiter à trois rendez-vous par adresse e-mail ?",
+              "Pour qu'une seule personne ne bloque pas tout le planning. La valeur est dans la configuration (MAX_ACTIVE_PER_EMAIL)."
+            ],
+            [
+              "Comment gérez-vous l'heure et le fuseau horaire ?",
+              "Toutes les heures sont en heure locale du cabinet, Africa/Casablanca, avec la fonction now_local(). C'est simple et suffisant ici ; la limite est qu'on ne gère qu'un seul fuseau."
+            ],
+            [
+              "Comment la référence est-elle créée ?",
+              "Format RDV-AAAAMMJJ-XXXX : la date du rendez-vous et quatre caractères aléatoires, sans 0, 1, I ni O pour éviter les confusions. On vérifie qu'elle n'existe pas déjà."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Questions pour Membre 3 : annulation et e-mails",
+          "heading_icon": "send",
+          "head": [
+            "Question",
+            "Réponse"
+          ],
+          "rows": [
+            [
+              "Pourquoi le lien d'annulation n'annule-t-il pas directement ?",
+              "Une requête GET ne doit rien modifier, et certaines messageries ouvrent les liens toutes seules pour faire un aperçu. Le lien affiche la page ; seul le bouton (POST) annule."
+            ],
+            [
+              "Le jeton d'annulation peut-il être deviné ?",
+              "Non : il est fait de 32 octets aléatoires générés par secrets.token_urlsafe, et il est unique en base. Un jeton inconnu renvoie une page 404 (test T11)."
+            ],
+            [
+              "Que se passe-t-il si le serveur e-mail est en panne ?",
+              "La réservation reste valide. L'envoi s'arrête au bout de 10 secondes, le statut passe à failed, le client voit sa référence à l'écran et l'admin peut renvoyer l'e-mail (test T14)."
+            ],
+            [
+              "Pourquoi envoyer l'e-mail après l'enregistrement ?",
+              "Pour ne jamais confirmer par e-mail un rendez-vous que la base aurait refusé, par exemple un doublon. Et une panne d'e-mail ne doit pas annuler une réservation."
+            ],
+            [
+              "Pourquoi deux heures avant le rendez-vous ?",
+              "Pour laisser au cabinet le temps de reproposer le créneau. La valeur est dans la configuration (CANCEL_MIN_NOTICE_HOURS). L'administrateur, lui, peut annuler à tout moment."
+            ],
+            [
+              "Comment avez-vous testé les e-mails ?",
+              "Dans les tests, Flask-Mail enregistre les messages au lieu de les envoyer : on vérifie le destinataire et le contenu. L'envoi réel avec un vrai compte SMTP n'a pas encore été testé."
+            ],
+            [
+              "Peut-on annuler deux fois le même rendez-vous ?",
+              "Non, la deuxième tentative est refusée avec le message « déjà annulé » (test T10)."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Questions pour Membre 4 : admin, sécurité, tests",
+          "heading_icon": "lock",
+          "head": [
+            "Question",
+            "Réponse"
+          ],
+          "rows": [
+            [
+              "Comment le mot de passe admin est-il stocké ?",
+              "Haché avec generate_password_hash de Werkzeug, et vérifié avec check_password_hash. Le mot de passe en clair n'est jamais enregistré."
+            ],
+            [
+              "Qu'est-ce qu'une attaque CSRF et comment vous protégez-vous ?",
+              "Un autre site pousse le navigateur de l'admin connecté à envoyer un formulaire à sa place. Chaque formulaire contient un jeton secret ajouté par Flask-WTF ; sans ce jeton, la requête est refusée avec une erreur 400 (test T19)."
+            ],
+            [
+              "Comment limitez-vous les tentatives de connexion ?",
+              "Cinq essais par minute pour une même adresse IP ; au-delà, le site répond avec le code 429. Le message d'erreur reste générique pour ne pas révéler si l'e-mail existe. Limite : le compteur est en mémoire et repart à zéro au redémarrage."
+            ],
+            [
+              "Pourquoi ne peut-on pas supprimer un créneau qui a des rendez-vous ?",
+              "Pour garder l'historique, même des rendez-vous annulés. L'admin peut désactiver un créneau libre à la place (test T17)."
+            ],
+            [
+              "Comment l'admin crée-t-il des créneaux ?",
+              "Par série : une date, une heure de début, une heure de fin et une durée, par exemple 9 h à 12 h par 30 minutes, soit six créneaux. Une série qui chevauche un créneau existant est refusée (test T16)."
+            ],
+            [
+              "Comment êtes-vous sûrs que tout fonctionne ?",
+              "41 tests pytest qui passent : chaque règle importante a au moins un test, avec une base en mémoire et des e-mails capturés. On les lance en direct pendant la démo."
+            ],
+            [
+              "Que veulent dire les numéros T05, T12, T19… ?",
+              "Ce sont les numéros des cas de test du cahier des charges. Les fonctions de test portent ce numéro dans leur nom, ce qui relie chaque exigence à sa preuve."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Questions pour tout le groupe",
+          "heading_icon": "person",
+          "head": [
+            "Question",
+            "Réponse"
+          ],
+          "rows": [
+            [
+              "Pourquoi avoir choisi Flask plutôt que Django ?",
+              "Flask est léger : on ajoute seulement ce dont on a besoin (SQLAlchemy pour la base, Flask-Mail, Flask-WTF, Flask-Login). Pour un site de cette taille, Django aurait apporté beaucoup d'éléments inutiles. Flask nous oblige aussi à comprendre chaque brique."
+            ],
+            [
+              "Comment vous êtes-vous organisés à quatre ?",
+              "Chacun était responsable d'une partie, la même que dans la présentation : architecture et base, réservation, annulation et e-mails, admin et tests. Les tests automatiques permettaient de vérifier que les parties fonctionnaient ensemble. (À adapter à votre vraie organisation.)"
+            ],
+            [
+              "Quelle a été la plus grande difficulté ?",
+              "Empêcher qu'un créneau soit réservé deux fois quand deux personnes cliquent en même temps. Une vérification en Python ne suffit pas ; la solution est l'index unique partiel dans la base. (À adapter si votre difficulté était autre.)"
+            ],
+            [
+              "Le site est-il prêt pour la production ?",
+              "Pas tel quel. Il faudrait un vrai serveur web (par exemple Gunicorn) au lieu du serveur de développement, une SECRET_KEY secrète, un vrai compte SMTP, le HTTPS, et sans doute PostgreSQL."
+            ],
+            [
+              "Que feriez-vous avec plus de temps ?",
+              "Un e-mail de rappel la veille du rendez-vous, des comptes clients, plusieurs praticiens ou services, et un compteur de connexions stocké en base plutôt qu'en mémoire. (Propositions, pas encore faites.)"
+            ],
+            [
+              "Pourquoi pas de compte client ?",
+              "Pour rester simple : la référence et le lien secret suffisent pour retrouver et annuler un rendez-vous, et on collecte moins de données personnelles."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Deux réponses à adapter",
+          "color": "yellow",
+          "icon": "warning",
+          "text": "« Comment vous êtes-vous organisés ? » et « Quelle a été la plus grande difficulté ? » doivent être réécrites avec votre vraie expérience. Les réponses ne doivent jamais inventer un fait."
+        }
+      ]
+    },
+    {
+      "nav": "Vos textes",
+      "title": "Le texte de chacun",
+      "icon": "person",
+      "color": "green",
+      "minutes": 3,
+      "lead": "Chaque membre a un texte écrit, diapositive par diapositive. Il est dans les notes du PowerPoint et dans le document Word « Scripts et questions ». Ici, les phrases à connaître par cœur.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "bars",
+            "title": "Longueur de chaque texte",
+            "desc": "Nombre de mots à dire par membre ; à 120 mots par minute environ, comptez 3 à 4 minutes chacun.",
+            "rows": [
+              {
+                "label": "Membre 1",
+                "value": 524,
+                "max": 524,
+                "color": "blue",
+                "text": "524 mots"
+              },
+              {
+                "label": "Membre 2",
+                "value": 416,
+                "max": 524,
+                "color": "green",
+                "text": "416 mots"
+              },
+              {
+                "label": "Membre 3",
+                "value": 302,
+                "max": 524,
+                "color": "yellow",
+                "text": "302 mots"
+              },
+              {
+                "label": "Membre 4",
+                "value": 427,
+                "max": 524,
+                "color": "violet",
+                "text": "427 mots"
+              }
+            ],
+            "footnote": "Comptage des textes de soutenance.json, 8 déc. 2026 ; Membre 1 inclut l'introduction"
+          }
+        },
+        {
+          "type": "table",
+          "heading": "Les phrases à savoir par cœur",
+          "heading_icon": "flag",
+          "head": [
+            "Membre",
+            "Première phrase",
+            "Phrase clé",
+            "Dernière phrase"
+          ],
+          "rows": [
+            [
+              "Membre 1",
+              "Bonjour madame. Nous sommes […]. Nous allons vous présenter notre projet de backend web.",
+              "Les routes ne contiennent aucune règle métier.",
+              "Je laisse la parole à Membre 2, qui va vous montrer comment on affiche et on réserve un créneau."
+            ],
+            [
+              "Membre 2",
+              "Merci. Je vais vous présenter l'affichage des créneaux et la réservation.",
+              "La vraie protection est dans la base : un index unique partiel.",
+              "Je passe la parole à Membre 3 pour l'annulation."
+            ],
+            [
+              "Membre 3",
+              "Merci. Je vais vous présenter l'annulation et les e-mails.",
+              "Ouvrir le lien n'annule jamais ; seul le bouton, en POST, annule.",
+              "Je laisse la parole à Membre 4 pour l'administration et la sécurité."
+            ],
+            [
+              "Membre 4",
+              "Merci. Je vais vous présenter l'espace administrateur, la sécurité et les tests.",
+              "Nous avons associé chaque protection à un test automatique.",
+              "Merci pour votre attention, nous sommes prêts à répondre à vos questions."
+            ]
+          ]
+        },
+        {
+          "type": "checklist",
+          "heading": "Répéter son texte",
+          "heading_icon": "check",
+          "items": [
+            {
+              "when": "Avant",
+              "bold": "Remplacez « Membre 1 » à « Membre 4 »",
+              "text": "par vos prénoms, dans le PowerPoint et le Word."
+            },
+            {
+              "when": "Avant",
+              "bold": "Lisez votre texte à voix haute",
+              "text": "avec un chronomètre, deux fois."
+            },
+            {
+              "when": "Avant",
+              "bold": "Répétez les passages de relais",
+              "text": "à quatre : chaque dernière phrase appelle le membre suivant."
+            },
+            {
+              "when": "Le jour J",
+              "bold": "Ouvrez le mode présentateur",
+              "text": "pour voir votre texte dans les notes sous chaque diapositive."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Où sont écrites les règles de réservation ?",
+      "options": [
+        "Dans les templates",
+        "Dans les services",
+        "Dans les routes"
+      ],
+      "answer": 1,
+      "why": "Les routes appellent les services ; elles ne contiennent aucune règle métier."
+    },
+    {
+      "q": "Deux clients réservent le même créneau à la même seconde. Que se passe-t-il ?",
+      "options": [
+        "Les deux sont confirmés",
+        "L'index unique refuse le second",
+        "Le site plante"
+      ],
+      "answer": 1,
+      "why": "Un seul rendez-vous confirmé par créneau est accepté par la base ; le second voit un message."
+    },
+    {
+      "q": "L'e-mail de confirmation ne part pas. La réservation est-elle perdue ?",
+      "options": [
+        "Oui",
+        "Non, elle reste et l'admin peut renvoyer l'e-mail"
+      ],
+      "answer": 1,
+      "why": "L'e-mail est envoyé après l'enregistrement et son échec est noté failed."
+    },
+    {
+      "q": "Pourquoi ouvrir le lien d'annulation n'annule-t-il pas ?",
+      "options": [
+        "Par oubli",
+        "Les messageries ouvrent parfois les liens seules",
+        "Pour aller plus vite"
+      ],
+      "answer": 1,
+      "why": "Seul le bouton (POST) annule ; un GET ne change jamais rien."
+    },
+    {
+      "q": "Qui présente les tests ?",
+      "options": [
+        "Membre 1",
+        "Membre 3",
+        "Membre 4"
+      ],
+      "answer": 2,
+      "why": "Membre 4 présente l'admin, la sécurité et lance les 41 tests."
+    }
+  ],
+  "sources": {
+    "intro": "Tout vient du code du projet rdv-flask, lu et lancé le 8 décembre 2026.",
+    "items": [
+      "`app/models.py` pour les tables, l'index unique partiel et le format des références",
+      "`app/services/booking.py`, `slots.py`, `emails.py` pour les règles",
+      "`app/config.py` pour les délais (1 h, 2 h, 14 jours, 3 rendez-vous, 10 s)",
+      "`flask routes` pour les 15 routes",
+      "`pytest` pour les 41 tests (14, 10, 9 et 8 par fichier)",
+      "Guide de soutenance (Word) pour la répartition des quatre membres"
+    ]
+  },
+  "ui": {
+    "kicker": "Mini-cours · {lessons} leçons courtes · environ {minutes} minutes",
+    "lesson": "Leçon {n} · {minutes} min",
+    "mark": "Marquer la leçon {n} comme lue",
+    "done": "Leçon {n} lue",
+    "progress": "{done} leçons lues sur {total}",
+    "start": "Marquez une leçon comme lue pour suivre votre avancée.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "selected": "Choisi",
+    "correct": "Bonne réponse.",
+    "retry": "Essayez encore.",
+    "quiz_meta": "Vérification rapide · 1 min",
+    "quiz_title": "C'est clair ?",
+    "swipe": "Faites glisser pour voir tout le dessin.",
+    "nav": "Leçons",
+    "page": "Page",
+    "channel": "Canal",
+    "campaign": "Campagne",
+    "yes": "oui",
+    "no": "non"
+  }
+}

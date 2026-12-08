@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, summary %}
+{% block title %}Mes rendez-vous, {{ service_name }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <h1 class="h2 mb-3">Retrouver mon rendez-vous</h1>
+  {% if appt %}
+    {{ summary(appt) }}
+    {% if appt.status == "confirmed" %}
+      <form method="post" action="{{ url_for('booking.cancel', token=appt.cancel_token) }}"
+            onsubmit="return confirm('Confirmer l\'annulation de ce rendez-vous ?');">
+        {{ action_form.hidden_tag() }}
+        <button class="btn btn-outline-danger w-100">Annuler ce rendez-vous</button>
+      </form>
+    {% endif %}
+    <p class="mt-3"><a href="{{ url_for('booking.lookup') }}">Rechercher un autre rendez-vous</a></p>
+  {% else %}
+    <p class="text-secondary">Saisissez la référence reçue par e-mail (ex. RDV-20261215-4F7K) et l'adresse utilisée lors de la réservation.</p>
+    <form method="post" novalidate class="panel">
+      {{ form.hidden_tag() }}
+      {{ field(form.reference, placeholder="RDV-AAAAMMJJ-XXXX") }}
+      {{ field(form.email, placeholder="vous@exemple.com") }}
+      <button class="btn btn-primary w-100">Rechercher</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

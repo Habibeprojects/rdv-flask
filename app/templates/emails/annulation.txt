@@ -1,0 +1,8 @@
+Bonjour {{ appt.full_name }},
+
+Votre rendez-vous du {{ slot.start_at|date_fr }} à {{ slot.start_at|heure }} a bien été annulé{% if appt.cancelled_by == "admin" %} par notre équipe{% endif %}.
+Référence : {{ appt.reference }}
+
+Vous pouvez réserver un autre créneau ici : {{ booking_url }}
+
+{{ service_name }}

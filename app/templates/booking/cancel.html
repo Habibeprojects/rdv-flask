@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import summary %}
+{% block title %}Annuler un rendez-vous, {{ service_name }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <h1 class="h2 mb-3">{{ "Rendez-vous annulé" if is_cancelled else "Annuler mon rendez-vous" }}</h1>
+  {{ summary(appt) }}
+  {% if is_cancelled %}
+    <a class="btn btn-primary w-100" href="{{ url_for('booking.slots') }}">Réserver un autre créneau</a>
+  {% else %}
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <button class="btn btn-danger w-100" type="submit">Confirmer l'annulation</button>
+    </form>
+    <p class="small text-secondary mt-2">
+      L'annulation en ligne est possible jusqu'à {{ config.CANCEL_MIN_NOTICE_HOURS }} h avant le rendez-vous.
+    </p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% macro field(f, type=None, placeholder="") %}
+<div class="mb-3">
+  {{ f.label(class="form-label") }}
+  {% set cls = "form-control" ~ (" is-invalid" if f.errors else "") %}
+  {{ f(class=cls, placeholder=placeholder, **({"type": type} if type else {})) }}
+  {% for error in f.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{# Ticket récapitulatif d'un rendez-vous : date et heure en haut, détails en bas. #}
+{% macro summary(appt) %}
+{% set cancelled = appt.status != "confirmed" %}
+<div class="stub mb-3">
+  <div class="stub-top {{ 'is-cancelled' if cancelled }}">
+    <div class="stub-date">{{ appt.slot.start_at|date_fr|capitalize }}</div>
+    <div class="stub-time">{{ appt.slot.start_at|heure }} – {{ appt.slot.end_at|heure }}</div>
+  </div>
+  <div class="stub-body">
+    <dl>
+      <dt>Référence</dt><dd><span class="ref-code">{{ appt.reference }}</span></dd>
+      <dt>Nom</dt><dd>{{ appt.full_name }}</dd>
+      <dt>E-mail</dt><dd>{{ appt.email }}</dd>
+      <dt>Statut</dt>
+      <dd>{% if cancelled %}<span class="pill pill-off">Annulé</span>{% else %}<span class="pill pill-ok">Confirmé</span>{% endif %}</dd>
+    </dl>
+  </div>
+</div>
+{% endmacro %}
+
+{# Petit bloc « page de calendrier » pour un jour. #}
+{% macro day_tile(day, free, selected) %}
+<a href="{{ url_for('booking.slots', date=day.isoformat()) }}"
+   class="day {{ 'is-selected' if selected == day }} {{ 'is-full' if free == 0 }}"
+   {% if selected == day %}aria-current="date"{% endif %}
+   aria-label="{{ day|date_fr }}, {{ free ~ ' libre' ~ ('s' if free > 1) if free else 'complet' }}">
+  <span class="day-week">{{ jours[day.weekday()][:3] }}.</span>
+  <span class="day-num">{{ day.day }}</span>
+  <span class="day-free">{{ free ~ ' libre' ~ ('s' if free > 1) if free else 'complet' }}</span>
+</a>
+{% endmacro %}
